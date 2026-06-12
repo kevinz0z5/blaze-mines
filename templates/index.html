@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blaze Mines Bot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="wrapper">
+        <div class="header">
+            <h1>BLAZE MINES</h1>
+            <p>Bot automático para o jogo Mines</p>
+        </div>
+
+        <div class="auth-section" id="authSection">
+            <div class="input-group">
+                <label for="token">Token de Autenticação</label>
+                <input type="text" id="token" placeholder="Cole seu token Bearer aqui">
+            </div>
+            <button class="btn-primary" onclick="authenticate()">CONECTAR</button>
+            <div class="msg" id="authMsg"></div>
+        </div>
+
+        <div class="game-section" id="gameSection">
+            <div class="game-container">
+                <div class="sidebar">
+                    <div class="info-box">
+                        <div class="info-label">Saldo</div>
+                        <div class="info-value" id="balance">R$ 0.00</div>
+                    </div>
+
+                    <div>
+                        <div class="section-title">Quantidade</div>
+                        <div class="input-group">
+                            <input type="number" id="amount" placeholder="0.00" min="0" step="0.01">
+                        </div>
+                        <div class="amount-controls">
+                            <button class="btn-control" onclick="setAmount(0.5)">Metade</button>
+                            <button class="btn-control" onclick="doubleAmount()">2x</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="section-title">Numero de Minas</div>
+                        <select id="mines" onchange="updatePotentialWin()">
+                            <option value="2">2 minas</option>
+                            <option value="3">3 minas</option>
+                            <option value="4">4 minas</option>
+                            <option value="5">5 minas</option>
+                            <option value="6">6 minas</option>
+                            <option value="8">8 minas</option>
+                            <option value="10">10 minas</option>
+                            <option value="12">12 minas</option>
+                            <option value="16">16 minas</option>
+                            <option value="20">20 minas</option>
+                            <option value="24">24 minas</option>
+                        </select>
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-label">Ganho Potencial</div>
+                        <div class="info-value" id="potentialWin">R$ 0.00</div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-action btn-play" id="playBtn" onclick="startGame()">COMECAR O JOGO</button>
+                        <button class="btn-action btn-cashout" id="cashoutBtn" onclick="cashout()" disabled>RETIRAR</button>
+                    </div>
+
+                    <div class="game-status" id="gameStatus"></div>
+                </div>
+
+                <div class="grid-container">
+                    <div class="grid" id="grid"></div>
+                    <button class="btn-primary" id="newGameBtn" onclick="resetGame()" style="display: none;">NOVA APOSTA</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
